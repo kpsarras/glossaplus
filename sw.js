@@ -1,7 +1,7 @@
 /* GlossaPlus Android · service worker (το build.py συμπληρώνει VERSION και FILES).
    Κρατά όλα τα αρχεία της εφαρμογής (και την Python) στο κινητό, ώστε να δουλεύει χωρίς internet.
    Κάθε νέα κατασκευή έχει νέα VERSION: το κινητό παίρνει τη νέα έκδοση την επόμενη φορά που ανοίγει με internet. */
-const VERSION = 'e3139bc33ac8';
+const VERSION = 'e6c968f688e4';
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-192.png", "icons/maskable-512.png", "pyodide/pyodide.js", "pyodide/pyodide.asm.mjs", "pyodide/pyodide.asm.wasm", "pyodide/python_stdlib.zip", "pyodide/pyodide-lock.json", "pyodide/package.json"];
 const CACHE = 'glossaplus-' + VERSION;
 const FONTS = 'glossaplus-fonts';
