@@ -325,7 +325,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <script src="./pyodide/pyodide.js"></script>
 <script>
 {
-const BUILD = '13/12/2026 17:14';
+const BUILD = '13/12/2026 20:13';
 const $ = id => document.getElementById(id);
 const src = $('src'), hl = $('hl'), gut = $('gut'), marks = $('marks'), con = $('con'), stat = $('stat');
 const runB = $('runB'), stepB = $('stepB'), act = $('act');
@@ -629,6 +629,7 @@ $('aiHav').innerHTML = AI_ROBOT; $('aiBig').innerHTML = AI_ROBOT;
 $('aiSend').innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AI_MODES = { hint: '💡 Υπόδειξη', error: '🐞 Εξήγησε το λάθος', explain: '🔍 Τι κάνει ο κώδικας;', free: '📘 Ερώτηση θεωρίας', ask: '💬 Ελεύθερη ερώτηση' };
 const AI_CODE_MODES = ['hint', 'error', 'explain'];
+const AI_SHOW_SOURCES = false;   // η γραμμή «Δες στο βιβλίο: σελ. …» (απόφαση καθηγητή: όχι)
 const AI_PH = { hint: 'Ρώτα για τον κώδικά σου — θα πάρεις υποδείξεις, όχι τη λύση…', error: 'Τι δεν πάει καλά; (προαιρετικό)…',
   explain: 'Τι θέλεις να καταλάβεις; (προαιρετικό)…', free: 'Ερώτηση θεωρίας, π.χ. «Ποια είναι τα κριτήρια ενός αλγορίθμου;»…', ask: 'Ρώτα ό,τι θέλεις για το μάθημα…' };
 let aiMe = store.get('glossaplus/aicode') || '', aiMode = 'hint', aiBusy = false;
@@ -667,7 +668,7 @@ function aiRender(){
       if (m.thinking) body = '<span class="sum">Ο βοηθός σκέφτεται</span><span class="aidots"><i></i><i></i><i></i></span>';
       else if (m.error) body = '⚠️ ' + esc(m.error);
       else body = aiMd(m.text || '') + (m.truncated ? '<p class="sum">(Η απάντηση κόπηκε· ρώτα κάτι πιο συγκεκριμένο.)</p>' : '');
-      const src = (m.sources || []).length ? '<div class="aisrc">Δες στο βιβλίο: ' +
+      const src = AI_SHOW_SOURCES && (m.sources || []).length ? '<div class="aisrc">Δες στο βιβλίο: ' +
         m.sources.map(s => `<span>📘 σελ. ${s.page}${s.section ? ' · ' + esc(s.section) : ''}</span>`).join('') + '</div>' : '';
       const note = m.note ? `<div class="ainote2">${esc(m.note)}</div>` : '';
       let acts = '';
