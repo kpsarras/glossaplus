@@ -218,7 +218,8 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
  <div id="exbody"></div>
 </section>
 <section id="aio" aria-label="Βοηθός ΓΛΩΣΣΑΣ">
- <header><button id="aiX" type="button" class="ico" aria-label="Πίσω">←</button><h2>🤖 Βοηθός ΓΛΩΣΣΑΣ</h2></header>
+ <header><button id="aiX" type="button" class="ico" aria-label="Πίσω">←</button><h2>🤖 Βοηθός ΓΛΩΣΣΑΣ</h2>
+ <button id="aiZm" type="button" class="ico" aria-label="Μικρότερα γράμματα">A−</button><button id="aiZp" type="button" class="ico" aria-label="Μεγαλύτερα γράμματα">A+</button></header>
  <div id="aibody">
   <div class="box ainote">🤖 Μιλάς με <b>πρόγραμμα τεχνητής νοημοσύνης</b>, όχι με άνθρωπο. Μπορεί να κάνει λάθη — έλεγξε ό,τι σου λέει με το βιβλίο και ρώτα τον καθηγητή σου. <b>Μη γράφεις προσωπικά στοιχεία.</b></div>
   <div id="aiLogin" class="box">
@@ -231,10 +232,11 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
    <label class="aick" id="aiConL"><input type="checkbox" id="aiCon"> Στείλε και τα μηνύματα της Οθόνης (λάθη)</label>
    <textarea id="aiQ" placeholder="Τι θέλεις να ρωτήσεις; π.χ. «Γιατί βγάζει λάθος αποτέλεσμα;» ή μια ερώτηση θεωρίας"></textarea>
    <div class="aimodes" id="aiModes">
-    <label><input type="radio" name="aim" value="hint" checked> Δώσε μου υπόδειξη</label>
-    <label><input type="radio" name="aim" value="error"> Εξήγησε το λάθος</label>
-    <label><input type="radio" name="aim" value="explain"> Τι κάνει ο κώδικας;</label>
-    <label><input type="radio" name="aim" value="free"> Ερώτηση θεωρίας</label>
+    <label><input type="radio" name="aim" value="hint" checked> 💡 Υπόδειξη</label>
+    <label><input type="radio" name="aim" value="error"> 🐞 Εξήγησε το λάθος</label>
+    <label><input type="radio" name="aim" value="explain"> 🔍 Τι κάνει ο κώδικας;</label>
+    <label><input type="radio" name="aim" value="free"> 📘 Ερώτηση θεωρίας</label>
+    <label><input type="radio" name="aim" value="ask"> 💬 Ελεύθερη ερώτηση</label>
    </div>
    <p><button id="aiAsk" type="button" class="pri">Ρώτα τον βοηθό</button> <span id="aiLeft" class="sum"></span></p>
    <div id="aiAns" class="box"><span class="sum">Η απάντηση θα εμφανιστεί εδώ.</span></div>
@@ -256,7 +258,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <script src="./pyodide/pyodide.js"></script>
 <script>
 {
-const BUILD = '13/12/2026 15:36';
+const BUILD = '13/12/2026 16:02';
 const $ = id => document.getElementById(id);
 const src = $('src'), hl = $('hl'), gut = $('gut'), marks = $('marks'), con = $('con'), stat = $('stat');
 const runB = $('runB'), stepB = $('stepB'), act = $('act');
@@ -577,6 +579,14 @@ function openAssistant(){
   aio.classList.add('open');
 }
 $('aiB').onclick = openAssistant;
+// ζουμ του φύλλου (A− / A+), θυμάται την τιμή
+let aiZoom = +(localStorage.getItem('glossaplus/aizoom') || 1);
+function aiSetZoom(z){ aiZoom = Math.min(2, Math.max(0.8, Math.round(z * 10) / 10)); $('aibody').style.zoom = aiZoom; localStorage.setItem('glossaplus/aizoom', aiZoom); }
+aiSetZoom(aiZoom);
+$('aiZm').onclick = () => aiSetZoom(aiZoom - 0.1);
+$('aiZp').onclick = () => aiSetZoom(aiZoom + 0.1);
+// ελεύθερη ερώτηση / θεωρία: χωρίς κώδικα (αλλάζει ο μαθητής αν θέλει)
+$('aiModes').addEventListener('change', e => { if (e.target.name === 'aim') $('aiCode').checked = !['free', 'ask'].includes(e.target.value); });
 $('aiX').onclick = () => aio.classList.remove('open');
 $('aiEnter').onclick = () => { const c = $('aiSc').value.trim().toUpperCase(); if (!c) return; aiMe = c; localStorage.setItem('glossaplus/aicode', c); aiShow(); };
 $('aiSc').addEventListener('keydown', e => { if (e.key === 'Enter') $('aiEnter').click(); });
