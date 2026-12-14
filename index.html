@@ -222,13 +222,13 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <header>
  <div class="brand">Glossa<b>Plus</b></div><span class="sp0"></span>
  <button id="exB" type="button" class="ico" aria-label="Ασκήσεις">📚<span class="lbl"> Ασκήσεις</span></button>
- <button id="aiB" type="button" class="ico" aria-label="Ρώτα τον βοηθό">🤖<span class="lbl"> Βοηθός</span></button>
+ <button id="aiB" type="button" class="ico" aria-label="Ρώτα τον βοηθό">🐧<span class="lbl"> Βοηθός</span></button>
  <button id="menuB" type="button" class="ico" aria-label="Μενού" aria-expanded="false">☰</button>
  <button id="stepB" type="button">⏭ Βήμα</button>
  <button id="runB" type="button" class="pri">▶ Εκτέλεση</button>
  <div id="menu" role="menu">
   <button type="button" data-m="check">✓ Έλεγχος προγράμματος</button>
-  <button type="button" data-m="ai">🤖 Ρώτα τον βοηθό</button>
+  <button type="button" data-m="ai">🐧 Ρώτα τον βοηθό</button>
   <select id="ex" aria-label="Παραδείγματα"><option value="">📄 Άνοιγμα παραδείγματος…</option></select>
   <button type="button" data-m="new">✚ Νέο πρόγραμμα</button>
   <button type="button" data-m="clearbp">○ Κατάργηση σημείων διακοπής</button>
@@ -325,7 +325,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <script src="./pyodide/pyodide.js"></script>
 <script>
 {
-const BUILD = '13/12/2026 20:13';
+const BUILD = '15/12/2026 00:14';
 const $ = id => document.getElementById(id);
 const src = $('src'), hl = $('hl'), gut = $('gut'), marks = $('marks'), con = $('con'), stat = $('stat');
 const runB = $('runB'), stepB = $('stepB'), act = $('act');
@@ -624,7 +624,7 @@ ex.onchange = () => {
 // η συζήτηση: glossaplus/aichat (μόνο στη συσκευή)· στέλνονται οι 2 τελευταίες ερωτήσεις/απαντήσεις (server 1.3+).
 const AI_SERVER = 'https://voithos-glossas.psarras-k.workers.dev';
 const aio = $('aio');
-const AI_ROBOT = '<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="7.5" width="16" height="11.5" rx="4" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.7"/><path d="M12 7.5V4.8" stroke="white" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="3.8" r="1.3" fill="white"/><circle cx="9" cy="12.6" r="1.5" fill="white"/><circle cx="15" cy="12.6" r="1.5" fill="white"/><path d="M9.6 16h4.8" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M2.4 11.5v3.2M21.6 11.5v3.2" stroke="white" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const AI_ROBOT = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-3.6 0-5.5 3-5.5 6.5v4C6.5 17.5 8.5 21 12 21s5.5-3.5 5.5-7.5v-4C17.5 6 15.6 3 12 3Z" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11.5c0 3 .8 7.5 3 7.5s3-4.5 3-7.5c-1-1-2-1.2-3-1.2s-2 .2-3 1.2Z" fill="white" fill-opacity=".55"/><circle cx="10" cy="8" r="1" fill="white"/><circle cx="14" cy="8" r="1" fill="white"/><path d="M11 10h2l-1 1.4Z" fill="white" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 12 4 15M17.5 12 20 15" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('aiHav').innerHTML = AI_ROBOT; $('aiBig').innerHTML = AI_ROBOT;
 $('aiSend').innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AI_MODES = { hint: '💡 Υπόδειξη', error: '🐞 Εξήγησε το λάθος', explain: '🔍 Τι κάνει ο κώδικας;', free: '📘 Ερώτηση θεωρίας', ask: '💬 Ελεύθερη ερώτηση' };
