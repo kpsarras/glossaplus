@@ -204,7 +204,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 .aimodes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.aimodes::-webkit-scrollbar{display:none}
 #aio .aimodes button{flex:none;background:var(--asurf2);color:var(--mute);border:1px solid var(--aline);border-radius:999px;padding:.3em .8em;font-size:.85em}
 #aio .aimodes button.on{background:var(--grad);color:#fff;border-color:var(--ac);font-weight:600}
-.airow{display:flex;gap:8px;align-items:flex-end;margin-top:6px}
+.airow{display:flex;gap:8px;align-items:flex-end}
 #aiQ{flex:1;font:inherit;font-size:max(16px,1em);border:0;outline:0;resize:none;background:transparent;color:var(--ink);padding:6px 2px;line-height:1.45;max-height:9em}
 #aio #aiSend{flex:none;width:2.7em;height:2.7em;border-radius:50%;border:0;background:var(--grad);display:grid;place-items:center;padding:0}
 #aiSend svg{width:55%;height:55%}
@@ -212,6 +212,21 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 .aicrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
 #aio .aichip{background:transparent;color:var(--mute);border:1px dashed var(--aline);border-radius:10px;padding:.25em .7em;font-size:.82em}
 #aio .aichip.on{background:var(--asoft);color:var(--atext);border:1px solid var(--ac)}
+/* 15/12/2026: Πίνγκο, μορφή «ένα κλικ» και κίνηση */
+.aiquick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+#aio .aiquick button{background:var(--asurf);color:var(--ink);border:1px solid var(--aline);border-radius:14px;padding:.5em .3em;text-align:center;line-height:1.25;white-space:normal}
+.aiquick b{display:block;font-size:.95em}.aiquick small{color:var(--mute);font-size:.75em}
+.aitry{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+#aio .aitry button{background:var(--asurf);color:var(--ink);border:1px solid var(--aline);border-radius:999px;padding:.35em .9em;font-size:.88em}
+.eyes{transform-box:fill-box;transform-origin:center;animation:aiblink 4.5s infinite}
+@keyframes aiblink{0%,93%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.1)}}
+.aiwel .aav{animation:aibob 3.2s ease-in-out infinite}
+.aiwel .aav svg{animation:aiwave 1.3s ease-in-out 1;transform-origin:50% 80%}
+@keyframes aibob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes aiwave{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}45%{transform:rotate(10deg)}70%{transform:rotate(-6deg)}}
+.aibot.think .aav svg{animation:aiwig .9s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes aiwig{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){.eyes,.aiwel .aav,.aiwel .aav svg,.aibot.think .aav svg{animation:none}}
 #aiLeft{margin-left:auto;background:light-dark(#E3F6F2,#163A30);color:light-dark(#0B5E52,#7EE2C3);border-radius:9px;padding:.2em .7em;font-size:.8em;font-weight:600}
 .aift{text-align:center;font-size:.75em;color:var(--mute);margin-top:6px}
 #aiInfo{border:0;border-radius:18px;max-width:620px;width:calc(100% - 24px);padding:16px 18px;background:var(--asurf);color:var(--ink);font-size:14px;line-height:1.55}
@@ -222,13 +237,13 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <header>
  <div class="brand">Glossa<b>Plus</b></div><span class="sp0"></span>
  <button id="exB" type="button" class="ico" aria-label="Ασκήσεις">📚<span class="lbl"> Ασκήσεις</span></button>
- <button id="aiB" type="button" class="ico" aria-label="Ρώτα τον βοηθό">🐧<span class="lbl"> Βοηθός</span></button>
+ <button id="aiB" type="button" class="ico" aria-label="Ρώτα τον Πίνγκο">🐧<span class="lbl"> Πίνγκο</span></button>
  <button id="menuB" type="button" class="ico" aria-label="Μενού" aria-expanded="false">☰</button>
  <button id="stepB" type="button">⏭ Βήμα</button>
  <button id="runB" type="button" class="pri">▶ Εκτέλεση</button>
  <div id="menu" role="menu">
   <button type="button" data-m="check">✓ Έλεγχος προγράμματος</button>
-  <button type="button" data-m="ai">🐧 Ρώτα τον βοηθό</button>
+  <button type="button" data-m="ai">🐧 Ρώτα τον Πίνγκο</button>
   <select id="ex" aria-label="Παραδείγματα"><option value="">📄 Άνοιγμα παραδείγματος…</option></select>
   <button type="button" data-m="new">✚ Νέο πρόγραμμα</button>
   <button type="button" data-m="clearbp">○ Κατάργηση σημείων διακοπής</button>
@@ -265,40 +280,43 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
  <button id="exX" type="button" class="ico" aria-label="Κλείσιμο">✕</button></header>
  <div id="exbody"></div>
 </section>
-<section id="aio" aria-label="Βοηθός ΓΛΩΣΣΑΣ">
+<section id="aio" aria-label="Πίνγκο, ο Βοηθός ΓΛΩΣΣΑΣ">
  <header><button id="aiX" type="button" class="ico" aria-label="Πίσω">←</button><div class="aav" id="aiHav"></div>
- <div class="aht"><b>Βοηθός ΓΛΩΣΣΑΣ</b><span>Τεχνητή νοημοσύνη · με βάση το βιβλίο</span></div>
+ <div class="aht"><b>Πίνγκο</b><span>Βοηθός ΓΛΩΣΣΑΣ · με βάση το βιβλίο</span></div>
  <button id="aiNew" type="button" class="ico" aria-label="Νέα συζήτηση" title="Νέα συζήτηση">✚</button>
  <button id="aiZm" type="button" class="ico" aria-label="Μικρότερα γράμματα">A−</button><button id="aiZp" type="button" class="ico" aria-label="Μεγαλύτερα γράμματα">A+</button></header>
  <div id="aichat"><div id="ailist">
   <div class="aiwel" id="aiWel">
    <div class="aav" id="aiBig"></div>
-   <h3>Γεια σου! Πώς μπορώ να βοηθήσω;</h3>
-   <p>Ρώτα με για τον κώδικά σου ή για οτιδήποτε στο μάθημα. Θα σε βοηθήσω να βρεις μόνος σου τη λύση, με βάση το βιβλίο.</p>
+   <h3>Γεια! Είμαι ο Πίνγκο.</h3>
+   <p>Πάτα ένα από τα κουμπιά κάτω: στέλνω αμέσως τον κώδικά σου.<br>Ή γράψε ό,τι θέλεις για το μάθημα.</p>
    <div class="ailogin hidden" id="aiLogin">
     <b>🔑 Ο κωδικός μαθητή σου</b><div class="sum">Τον παίρνεις από τον καθηγητή σου· τον γράφεις μία φορά.</div>
     <input type="text" id="aiSc" autocomplete="off" autocapitalize="characters" placeholder="π.χ. H3BM-WQFV"><br>
     <button id="aiEnter" type="button" class="agb">Είσοδος</button>
    </div>
-   <div class="aisug" id="aiSug">
-    <button type="button" data-m="error" data-q="Τι φταίει στον κώδικά μου;"><i>🐞</i><span><b>Τι φταίει στον κώδικά μου;</b><small>εξήγηση του λάθους</small></span></button>
-    <button type="button" data-m="hint" data-q="Πώς να συνεχίσω;"><i>💡</i><span><b>Δώσε μου μια υπόδειξη</b><small>χωρίς να μου πεις τη λύση</small></span></button>
-    <button type="button" data-m="explain" data-q=""><i>🔍</i><span><b>Τι κάνει ο κώδικας;</b><small>εξήγηση βήμα-βήμα</small></span></button>
-    <button type="button" data-m="ask" data-q="Πότε προτιμώ ΓΙΑ και πότε ΟΣΟ;"><i>💬</i><span><b>Πότε ΓΙΑ και πότε ΟΣΟ;</b><small>ελεύθερη ερώτηση στο μάθημα</small></span></button>
+   <div class="aitry" id="aiSug"><span class="sum">Δοκίμασε:</span>
+    <button type="button" data-m="ask" data-q="Τι είναι η τιμή φρουρός και πότε τη χρησιμοποιώ;">Τι είναι η τιμή φρουρός;</button>
+    <button type="button" data-m="ask" data-q="Πότε προτιμώ ΓΙΑ και πότε ΟΣΟ;">Πότε ΓΙΑ και πότε ΟΣΟ;</button>
    </div>
   </div>
  </div></div>
  <div id="aifoot"><div class="aifw">
   <div id="aiWarn" class="hidden"></div>
+  <div class="aiquick" id="aiQuick">
+   <button type="button" data-m="error"><b>🐞 Τι φταίει;</b><small>το λάθος μου</small></button>
+   <button type="button" data-m="hint"><b>💡 Υπόδειξη</b><small>χωρίς τη λύση</small></button>
+   <button type="button" data-m="explain"><b>🔍 Εξήγησε</b><small>τι κάνει ο κώδικας</small></button>
+  </div>
   <div class="aicomp">
-   <div class="aimodes" id="aiModes">
+   <div class="aimodes hidden" id="aiModes">
     <button type="button" data-m="hint" class="on">💡 Υπόδειξη</button>
     <button type="button" data-m="error">🐞 Το λάθος μου</button>
     <button type="button" data-m="explain">🔍 Εξήγηση κώδικα</button>
     <button type="button" data-m="free">📘 Θεωρία</button>
     <button type="button" data-m="ask">💬 Ελεύθερη ερώτηση</button>
    </div>
-   <div class="airow"><textarea id="aiQ" rows="2" placeholder="Γράψε την ερώτησή σου…"></textarea>
+   <div class="airow"><textarea id="aiQ" rows="1" placeholder="…ή γράψε τη δική σου ερώτηση"></textarea>
     <button id="aiSend" type="button" aria-label="Αποστολή"></button></div>
    <div class="aicrow">
     <button type="button" class="aichip on" id="aiCode" title="Στείλε μαζί τον κώδικα του επεξεργαστή">📄 Ο κώδικάς μου</button>
@@ -306,12 +324,12 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
     <span id="aiLeft" class="hidden"></span>
    </div>
   </div>
-  <div class="aift">Μιλάς με <b>τεχνητή νοημοσύνη</b>, όχι με άνθρωπο· μπορεί να κάνει λάθη, έλεγξέ τα με το βιβλίο. <b>Μη γράφεις προσωπικά στοιχεία.</b>
+  <div class="aift">Τεχνητή νοημοσύνη: μπορεί να κάνει λάθη. <b>Μη γράφεις προσωπικά στοιχεία.</b>
    · <button type="button" class="link" id="aiInfoL">ℹ️ Πληροφορίες &amp; απόρρητο</button> · <button type="button" class="link hidden" id="aiOut">🔑 <span id="aiMe"></span></button></div>
  </div></div>
  <dialog id="aiInfo">
   <h3 style="margin-top:0">ℹ️ Πληροφορίες &amp; απόρρητο</h3>
-  <p>Ο Βοηθός ΓΛΩΣΣΑΣ είναι πρόγραμμα τεχνητής νοημοσύνης (μοντέλο Claude της Anthropic), όχι άνθρωπος. Βοηθά μόνο στο μάθημα της Πληροφορικής Γ΄ Λυκείου, με βάση το βιβλίο του καθηγητή σου, και μπορεί να κάνει λάθη.</p>
+  <p>Ο Πίνγκο, ο Βοηθός ΓΛΩΣΣΑΣ, είναι πρόγραμμα τεχνητής νοημοσύνης (μοντέλο Claude της Anthropic), όχι άνθρωπος. Βοηθά μόνο στο μάθημα της Πληροφορικής Γ΄ Λυκείου, με βάση το βιβλίο του καθηγητή σου, και μπορεί να κάνει λάθη.</p>
   <p>Μπαίνεις με προσωπικό κωδικό από τον καθηγητή σου· υπάρχει όριο ερωτήσεων ανά ημέρα. Ο βοηθός θυμάται τις 2 τελευταίες ερωτήσεις της συζήτησης· το ✚ (Νέα συζήτηση) τις σβήνει. Η συζήτηση φυλάγεται μόνο σε αυτή τη συσκευή.</p>
   <p>Δεν ζητάμε και δεν αποθηκεύουμε όνομα, email ή τηλέφωνο. Ο server κρατά μόνο πόσες ερωτήσεις έκανες (σβήνεται μετά από 3 ημέρες) και όσες απαντήσεις αναφέρεις με το 🚩 (σβήνονται μετά από 60 ημέρες).</p>
   <p>Ο κώδικας και η ερώτησή σου στέλνονται στην Anthropic μέσα από server της Cloudflare για να παραχθεί η απάντηση — <b>μη γράφεις ποτέ προσωπικά στοιχεία</b>.</p>
@@ -325,7 +343,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <script src="./pyodide/pyodide.js"></script>
 <script>
 {
-const BUILD = '15/12/2026 00:14';
+const BUILD = '15/12/2026 01:36';
 const $ = id => document.getElementById(id);
 const src = $('src'), hl = $('hl'), gut = $('gut'), marks = $('marks'), con = $('con'), stat = $('stat');
 const runB = $('runB'), stepB = $('stepB'), act = $('act');
@@ -624,7 +642,7 @@ ex.onchange = () => {
 // η συζήτηση: glossaplus/aichat (μόνο στη συσκευή)· στέλνονται οι 2 τελευταίες ερωτήσεις/απαντήσεις (server 1.3+).
 const AI_SERVER = 'https://voithos-glossas.psarras-k.workers.dev';
 const aio = $('aio');
-const AI_ROBOT = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-3.6 0-5.5 3-5.5 6.5v4C6.5 17.5 8.5 21 12 21s5.5-3.5 5.5-7.5v-4C17.5 6 15.6 3 12 3Z" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11.5c0 3 .8 7.5 3 7.5s3-4.5 3-7.5c-1-1-2-1.2-3-1.2s-2 .2-3 1.2Z" fill="white" fill-opacity=".55"/><circle cx="10" cy="8" r="1" fill="white"/><circle cx="14" cy="8" r="1" fill="white"/><path d="M11 10h2l-1 1.4Z" fill="white" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 12 4 15M17.5 12 20 15" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const AI_ROBOT = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c-3.6 0-5.5 3-5.5 6.5v4C6.5 17.5 8.5 21 12 21s5.5-3.5 5.5-7.5v-4C17.5 6 15.6 3 12 3Z" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 11.5c0 3 .8 7.5 3 7.5s3-4.5 3-7.5c-1-1-2-1.2-3-1.2s-2 .2-3 1.2Z" fill="white" fill-opacity=".55"/><g class="eyes"><circle cx="10" cy="8" r="1" fill="white"/><circle cx="14" cy="8" r="1" fill="white"/></g><path d="M11 10h2l-1 1.4Z" fill="white" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 12 4 15M17.5 12 20 15" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('aiHav').innerHTML = AI_ROBOT; $('aiBig').innerHTML = AI_ROBOT;
 $('aiSend').innerHTML = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AI_MODES = { hint: '💡 Υπόδειξη', error: '🐞 Εξήγησε το λάθος', explain: '🔍 Τι κάνει ο κώδικας;', free: '📘 Ερώτηση θεωρίας', ask: '💬 Ελεύθερη ερώτηση' };
@@ -658,23 +676,23 @@ function aiRender(){
   $('aiSug').classList.toggle('hidden', !aiMe);
   $('aiOut').classList.toggle('hidden', !aiMe); $('aiMe').textContent = aiMe;
   aiMsgs.forEach((m, i) => {
-    const d = el('div', 'aimsg ' + (m.role === 'me' ? 'aime' : 'aibot'));
+    const d = el('div', 'aimsg ' + (m.role === 'me' ? 'aime' : 'aibot' + (m.thinking ? ' think' : '')));
     if (m.role === 'me') {
       const att = [m.codeLines ? `📄 Κώδικας · ${m.codeLines} γραμμές` : '', m.console ? '⚠ Μηνύματα Οθόνης' : ''].filter(Boolean).join(' · ');
-      d.innerHTML = `<div class="aimeta">${esc(AI_MODES[m.mode] || '')}</div><div class="aibub">${esc(m.shown || '(δες τον κώδικά μου)')}` +
+      d.innerHTML = `<div class="aibub">${esc(m.shown || m.label || '(δες τον κώδικά μου)')}` +
         (att ? `<br><span class="aiatt">${att}</span>` : '') + '</div>';
     } else {
       let body;
-      if (m.thinking) body = '<span class="sum">Ο βοηθός σκέφτεται</span><span class="aidots"><i></i><i></i><i></i></span>';
+      if (m.thinking) body = '<span class="sum">Ο Πίνγκο σκέφτεται</span><span class="aidots"><i></i><i></i><i></i></span>';
       else if (m.error) body = '⚠️ ' + esc(m.error);
       else body = aiMd(m.text || '') + (m.truncated ? '<p class="sum">(Η απάντηση κόπηκε· ρώτα κάτι πιο συγκεκριμένο.)</p>' : '');
       const src = AI_SHOW_SOURCES && (m.sources || []).length ? '<div class="aisrc">Δες στο βιβλίο: ' +
         m.sources.map(s => `<span>📘 σελ. ${s.page}${s.section ? ' · ' + esc(s.section) : ''}</span>`).join('') + '</div>' : '';
       const note = m.note ? `<div class="ainote2">${esc(m.note)}</div>` : '';
       let acts = '';
-      if (!m.thinking && !m.error) acts = `<button type="button" data-a="copy" data-i="${i}">📋 Αντιγραφή</button><button type="button" data-a="report" data-i="${i}" ${m.reported ? 'disabled' : ''}>${m.reported ? '✓ Στάλθηκε' : '🚩 Αναφορά'}</button>`;
+      if (!m.thinking && !m.error) acts = `<button type="button" data-a="copy" data-i="${i}">📋 Αντιγραφή</button><button type="button" data-a="again" data-i="${i}">↻ Άλλη εξήγηση</button><button type="button" data-a="report" data-i="${i}" ${m.reported ? 'disabled' : ''}>${m.reported ? '✓ Στάλθηκε' : '🚩 Αναφορά'}</button>`;
       else if (m.error && m.retry) acts = `<button type="button" data-a="retry" data-i="${i}">↻ Δοκίμασε ξανά</button>`;
-      d.innerHTML = `<div class="aav">${AI_ROBOT}</div><div><div class="aimeta"><b>Βοηθός ΓΛΩΣΣΑΣ</b> · ${esc(AI_MODES[m.mode] || '')}</div>` +
+      d.innerHTML = `<div class="aav">${AI_ROBOT}</div><div><div class="aimeta"><b>Πίνγκο</b> · ${esc(AI_MODES[m.mode] || '')}</div>` +
         `<div class="aicard${m.error ? ' err' : ''}">${body}${src}${note}</div><div class="aiacts">${acts}</div></div>`;
     }
     list.appendChild(d);
@@ -685,7 +703,6 @@ function aiLastEl(){ const a = document.querySelectorAll('.aimsg'); return a[a.l
 function aiSetMode(m){
   aiMode = m;
   document.querySelectorAll('#aiModes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-  $('aiQ').placeholder = AI_PH[m] || '';
   $('aiCode').classList.toggle('on', AI_CODE_MODES.includes(m) && !!src.value.trim());   // θεωρία/ελεύθερη: χωρίς κώδικα
 }
 function aiGrow(){ const q = $('aiQ'); q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, 200) + 'px'; }
@@ -706,7 +723,7 @@ function openAssistant(){
   aiRender(); aio.classList.add('open'); aiGrow();
   if (aiMsgs.length) aiScrollTo(aiLastEl());
 }
-function aiAsk(){
+function aiAsk(label = ''){
   if (aiBusy) return;
   if (!aiMe) { aiWarn('Γράψε πρώτα τον κωδικό μαθητή που σου έδωσε ο καθηγητής σου.'); $('aiSc').focus(); return; }
   const code = $('aiCode').classList.contains('on') && !$('aiCode').classList.contains('hidden') ? src.value.slice(0, 6000) : '';
@@ -718,7 +735,7 @@ function aiAsk(){
   if (!code.trim() && !question) { aiWarn('Γράψε μια ερώτηση (ή άφησε επιλεγμένο το «📄 Ο κώδικάς μου»).'); return; }
   aiWarn('');
   const data = { student: aiMe, code, question, mode: aiMode, history: aiHistory() };
-  aiMsgs.push({ role: 'me', mode: aiMode, shown, console: conOn, codeLines: code ? code.split('\n').filter(l => l.trim()).length : 0 });
+  aiMsgs.push({ role: 'me', mode: aiMode, shown, label, console: conOn, codeLines: code ? code.split('\n').filter(l => l.trim()).length : 0 });
   const ai = { role: 'ai', mode: aiMode, data };
   aiMsgs.push(ai);
   $('aiQ').value = ''; aiGrow();
@@ -764,8 +781,17 @@ $('ailist').addEventListener('click', e => {
   if (b.dataset.a === 'copy') { navigator.clipboard && navigator.clipboard.writeText(m.text); b.textContent = '✓ Αντιγράφηκε'; setTimeout(() => b.textContent = '📋 Αντιγραφή', 1500); }
   if (b.dataset.a === 'report') aiReport(m);
   if (b.dataset.a === 'retry' && !aiBusy) aiSend(m);
+  if (b.dataset.a === 'again' && !aiBusy) { aiSetMode(m.mode); $('aiQ').value = 'Δεν το κατάλαβα. Εξήγησέ το αλλιώς, πιο απλά.'; aiAsk(); }
 });
 $('aiModes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) aiSetMode(b.dataset.m); });
+// τα τρία κουμπιά «ένα κλικ»: στέλνουν αμέσως τον κώδικα του επεξεργαστή (και τα λάθη της Οθόνης)
+$('aiQuick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || aiBusy) return;
+  if (!src.value.trim()) { aiWarn('Γράψε πρώτα κώδικα στον επεξεργαστή· μετά πάτα ξανά το κουμπί.'); return; }
+  aiSetMode(b.dataset.m); $('aiCode').classList.remove('hidden'); $('aiCode').classList.add('on');
+  if (b.dataset.m === 'error' && /✖|Λάθος|Σφάλμα/.test(con.innerText)) $('aiCon').classList.add('on');
+  aiAsk(b.querySelector('b').textContent);
+});
 $('aiCode').onclick = () => $('aiCode').classList.toggle('on');
 $('aiCon').onclick = () => $('aiCon').classList.toggle('on');
 $('aiSend').onclick = aiAsk;
