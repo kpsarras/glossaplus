@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <meta name="theme-color" content="#1d3b2f">
-<title>GlossaPlus</title>
+<title>Glossa++</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -235,7 +235,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 </head>
 <body>
 <header>
- <div class="brand">Glossa<b>Plus</b></div><span class="sp0"></span>
+ <div class="brand">Glossa<b>++</b></div><span class="sp0"></span>
  <button id="exB" type="button" class="ico" aria-label="Ασκήσεις">📚<span class="lbl"> Ασκήσεις</span></button>
  <button id="aiB" type="button" class="ico" aria-label="Ρώτα τον Πίνγκο">🐧<span class="lbl"> Πίνγκο</span></button>
  <button id="menuB" type="button" class="ico" aria-label="Μενού" aria-expanded="false">☰</button>
@@ -343,7 +343,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <script src="./pyodide/pyodide.js"></script>
 <script>
 {
-const BUILD = '15/12/2026 01:36';
+const BUILD = '15/12/2026 20:28';
 const $ = id => document.getElementById(id);
 const src = $('src'), hl = $('hl'), gut = $('gut'), marks = $('marks'), con = $('con'), stat = $('stat');
 const runB = $('runB'), stepB = $('stepB'), act = $('act');
@@ -619,7 +619,7 @@ menu.addEventListener('click', e => {
   if (mode !== 'idle' && m !== 'about') return;
   if (m === 'new') { const prev = src.value; setCode(NEWPROG); offerBack('Νέο πρόγραμμα. ', prev); }
   if (m === 'clearbp') { bps.clear(); paint(); }
-  if (m === 'about') { showPane('con'); say(`GlossaPlus για κινητό · Δημιουργός: Κωνσταντίνος Ψαρράς · έκδοση ${BUILD}`, 'info'); }
+  if (m === 'about') { showPane('con'); say(`Glossa++ για κινητό · Δημιουργός: Κωνσταντίνος Ψαρράς · έκδοση ${BUILD}`, 'info'); }
 });
 async function check(){ await ready; con.textContent = ''; showPane('con'); showItems(JSON.parse(R.check(src.value)).items, false); }
 function offerBack(text, prev){
@@ -973,14 +973,14 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   if (store.get('glossaplus/noinstall')) return;
-  const d = say('Θέλεις το GlossaPlus σαν εφαρμογή, με εικονίδιο στην αρχική οθόνη; ', 'info');
+  const d = say('Θέλεις το Glossa++ σαν εφαρμογή, με εικονίδιο στην αρχική οθόνη; ', 'info');
   const yes = el('button', 'link', 'Εγκατάσταση'); yes.type = 'button';
   const no = el('button', 'link', 'Όχι τώρα'); no.type = 'button';
   yes.onclick = async () => { d.remove(); e.prompt(); try { await e.userChoice; } catch (err) {} };
   no.onclick = () => { d.remove(); store.set('glossaplus/noinstall', '1'); };
   d.append(yes, ' · ', no);
 });
-window.addEventListener('appinstalled', () => say('✓ Εγκαταστάθηκε. Θα τη βρεις στην αρχική οθόνη ως «GlossaPlus».', 'ok'));
+window.addEventListener('appinstalled', () => say('✓ Εγκαταστάθηκε. Θα τη βρεις στην αρχική οθόνη ως «Glossa++».', 'ok'));
 
 // ---------- εκκίνηση ----------
 const lastEx = store.get('glossaplus/active');
