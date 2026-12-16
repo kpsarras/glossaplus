@@ -369,7 +369,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <script src="./pyodide/pyodide.js"></script>
 <script>
 {
-const BUILD = '16/12/2026 12:10';
+const BUILD = '16/12/2026 12:49';
 const $ = id => document.getElementById(id);
 const src = $('src'), hl = $('hl'), gut = $('gut'), marks = $('marks'), con = $('con'), stat = $('stat');
 const runB = $('runB'), stepB = $('stepB'), act = $('act');
@@ -678,7 +678,7 @@ const AI_PH = { hint: 'Ρώτα για τον κώδικά σου — θα πά�
   explain: 'Τι θέλεις να καταλάβεις; (προαιρετικό)…', free: 'Ερώτηση θεωρίας, π.χ. «Ποια είναι τα κριτήρια ενός αλγορίθμου;»…', ask: 'Ρώτα ό,τι θέλεις για το μάθημα…' };
 let aiMe = store.get('glossaplus/aicode') || '', aiMode = 'hint', aiBusy = false;
 // 16/12/2026: «Δικό μου κλειδί AI» — glossaplus/aibyok, μόνο στη συσκευή· ΔΕΝ μπαίνει στο ιστορικό της συζήτησης
-const AK_MODELS = { claude: 'claude-haiku-5-5', openai: 'gpt-6-luna', gemini: 'gemini-3.8-flash', mistral: 'mistral-small-latest', deepseek: 'deepseek-flash', custom: '' };
+const AK_MODELS = { claude: 'claude-haiku-5-5', openai: 'gpt-6-luna', gemini: 'gemini-3.5-flash-lite', mistral: 'mistral-small-latest', deepseek: 'deepseek-flash', custom: '' };
 const AK_LABEL = { claude: 'Claude', openai: 'OpenAI', gemini: 'Gemini', mistral: 'Mistral', deepseek: 'DeepSeek', custom: 'άλλος πάροχος' };
 let aiByok = store.json('glossaplus/aibyok', null);
 let aiMsgs = store.json('glossaplus/aichat', []).filter(m => m && !m.thinking);
