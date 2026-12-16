@@ -231,6 +231,17 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 .aift{text-align:center;font-size:.75em;color:var(--mute);margin-top:6px}
 #aiInfo{border:0;border-radius:18px;max-width:620px;width:calc(100% - 24px);padding:16px 18px;background:var(--asurf);color:var(--ink);font-size:14px;line-height:1.55}
 #aiInfo::backdrop{background:rgba(10,10,30,.45)}
+/* 16/12/2026: «Δικό μου κλειδί AI» */
+#aiKey{border:0;border-radius:18px;max-width:560px;width:calc(100% - 24px);padding:16px 18px;background:var(--asurf);color:var(--ink);font-size:14px;line-height:1.5}
+#aiKey::backdrop{background:rgba(10,10,30,.45)}
+#aiKey label{display:block;font-weight:600;margin:.8em 0 .3em}
+#aiKey select,#aiKey input{width:100%;box-sizing:border-box;padding:.6em .7em;border-radius:10px;border:1px solid light-dark(#ccd,#445);font:inherit;background:light-dark(#fff,#1d1d2b);color:var(--ink)}
+#aiKey .krow{display:flex;gap:6px}#aiKey .krow input{flex:1}
+#aiKey .knote{font-size:.85em;padding:.6em .8em;border-radius:10px;background:light-dark(#F2F0FF,#26243A);margin-top:.8em}
+#aiKey .kwarn{background:light-dark(#FFF1F1,#3A1F1F);color:light-dark(#8A1F1F,#FFB4B4)}
+#aiKey .kbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+#aiKeyB{background:light-dark(#FFF4D6,#3A3115);color:light-dark(#7A5200,#F5D27A);border-radius:9px;padding:.2em .6em;font-size:.75em;font-weight:600;white-space:nowrap}
+.aimeta .kb{font-size:.85em;color:light-dark(#7A5200,#F5D27A)}
 </style>
 </head>
 <body>
@@ -283,6 +294,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <section id="aio" aria-label="Πίνγκο, ο Βοηθός ΓΛΩΣΣΑΣ">
  <header><button id="aiX" type="button" class="ico" aria-label="Πίσω">←</button><div class="aav" id="aiHav"></div>
  <div class="aht"><b>Πίνγκο</b><span>Βοηθός ΓΛΩΣΣΑΣ · με βάση το βιβλίο</span></div>
+ <span id="aiKeyB" class="hidden" title="Δικό σου κλειδί: χωρίς ημερήσιο όριο" aria-label="Δικό σου κλειδί">🔑</span>
  <button id="aiNew" type="button" class="ico" aria-label="Νέα συζήτηση" title="Νέα συζήτηση">✚</button>
  <button id="aiZm" type="button" class="ico" aria-label="Μικρότερα γράμματα">A−</button><button id="aiZp" type="button" class="ico" aria-label="Μεγαλύτερα γράμματα">A+</button></header>
  <div id="aichat"><div id="ailist">
@@ -325,12 +337,26 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
    </div>
   </div>
   <div class="aift">Τεχνητή νοημοσύνη: μπορεί να κάνει λάθη. <b>Μη γράφεις προσωπικά στοιχεία.</b>
-   · <button type="button" class="link" id="aiInfoL">ℹ️ Πληροφορίες &amp; απόρρητο</button> · <button type="button" class="link hidden" id="aiOut">🔑 <span id="aiMe"></span></button></div>
+   · <button type="button" class="link" id="aiInfoL">ℹ️ Πληροφορίες &amp; απόρρητο</button> · <button type="button" class="link" id="aiKeyL">🗝️ Δικό μου κλειδί AI</button> · <button type="button" class="link hidden" id="aiOut">🔑 <span id="aiMe"></span></button></div>
  </div></div>
+ <dialog id="aiKey">
+  <h3 style="margin-top:0">🗝️ Δικό μου κλειδί AI</h3>
+  <p class="sum" style="margin-top:0">Για καθηγητές και γονείς που έχουν δικό τους λογαριασμό σε εταιρεία AI. Με δικό σου κλειδί, ο Πίνγκο δουλεύει <b>χωρίς ημερήσιο όριο</b>, με τους ίδιους κανόνες και το ίδιο βιβλίο, και το κόστος χρεώνεται στον δικό σου λογαριασμό.</p>
+  <label for="akP">Εταιρεία (πάροχος)</label>
+  <select id="akP"><option value="claude">Claude (Anthropic) · προτείνεται</option><option value="openai">OpenAI (ChatGPT)</option><option value="gemini">Gemini (Google)</option><option value="mistral">Mistral (ευρωπαϊκή)</option><option value="deepseek">DeepSeek</option><option value="custom">Άλλος, συμβατός με OpenAI</option></select>
+  <label for="akK">Κλειδί API</label>
+  <div class="krow"><input id="akK" type="password" autocomplete="off" spellcheck="false" placeholder="επικόλλησε εδώ το κλειδί σου"><button type="button" id="akShow" title="Εμφάνιση">👁</button></div>
+  <div id="akUw" class="hidden"><label for="akU">Διεύθυνση (https://…/v1)</label><input id="akU" placeholder="https://openrouter.ai/api/v1"></div>
+  <label for="akM">Μοντέλο <span class="sum" style="font-weight:400">(προαιρετικό)</span></label>
+  <input id="akM" spellcheck="false" autocapitalize="off">
+  <div id="akGem" class="knote kwarn hidden">⚠ Οι όροι της Google για το Gemini API δεν επιτρέπουν χρήση από άτομα κάτω των 18. Χρησιμοποίησέ το μόνο αν είσαι ενήλικας.</div>
+  <div class="knote">🔒 Το κλειδί μένει <b>μόνο σε αυτή τη συσκευή</b>. Με κάθε ερώτηση περνά από τον server του Πίνγκο προς την εταιρεία που διάλεξες και δεν αποθηκεύεται πουθενά. Μη το βάζεις σε συσκευή που χρησιμοποιούν κι άλλοι.</div>
+  <div class="kbtns"><button type="button" id="akDel">🗑 Αφαίρεση κλειδιού</button><button type="button" id="akNo">Άκυρο</button><button type="button" id="akOk" class="agb">Αποθήκευση</button></div>
+ </dialog>
  <dialog id="aiInfo">
   <h3 style="margin-top:0">ℹ️ Πληροφορίες &amp; απόρρητο</h3>
   <p>Ο Πίνγκο, ο Βοηθός ΓΛΩΣΣΑΣ, είναι πρόγραμμα τεχνητής νοημοσύνης (μοντέλο Claude της Anthropic), όχι άνθρωπος. Βοηθά μόνο στο μάθημα της Πληροφορικής Γ΄ Λυκείου, με βάση το βιβλίο του καθηγητή σου, και μπορεί να κάνει λάθη.</p>
-  <p>Μπαίνεις με προσωπικό κωδικό από τον καθηγητή σου· υπάρχει όριο ερωτήσεων ανά ημέρα. Ο βοηθός θυμάται τις 2 τελευταίες ερωτήσεις της συζήτησης· το ✚ (Νέα συζήτηση) τις σβήνει. Η συζήτηση φυλάγεται μόνο σε αυτή τη συσκευή.</p>
+  <p>Μπαίνεις με προσωπικό κωδικό από τον καθηγητή σου· υπάρχει όριο ερωτήσεων ανά ημέρα (εκτός αν βάλεις «Δικό μου κλειδί AI»). Ο βοηθός θυμάται τις 2 τελευταίες ερωτήσεις της συζήτησης· το ✚ (Νέα συζήτηση) τις σβήνει. Η συζήτηση φυλάγεται μόνο σε αυτή τη συσκευή.</p>
   <p>Δεν ζητάμε και δεν αποθηκεύουμε όνομα, email ή τηλέφωνο. Ο server κρατά μόνο πόσες ερωτήσεις έκανες (σβήνεται μετά από 3 ημέρες) και όσες απαντήσεις αναφέρεις με το 🚩 (σβήνονται μετά από 60 ημέρες).</p>
   <p>Ο κώδικας και η ερώτησή σου στέλνονται στην Anthropic μέσα από server της Cloudflare για να παραχθεί η απάντηση — <b>μη γράφεις ποτέ προσωπικά στοιχεία</b>.</p>
   <p>Αν κάτι σε στενοχωρεί ή σε φοβίζει, μίλησε με τον γονιό ή τον κηδεμόνα σου ή με άλλον ενήλικα που εμπιστεύεσαι· σε άμεσο κίνδυνο κάλεσε το 112.</p>
@@ -343,7 +369,7 @@ pre.code input.bad{border-color:#c0392b;background:light-dark(#fde7e4,#3a1d1a)}
 <script src="./pyodide/pyodide.js"></script>
 <script>
 {
-const BUILD = '15/12/2026 20:28';
+const BUILD = '16/12/2026 12:10';
 const $ = id => document.getElementById(id);
 const src = $('src'), hl = $('hl'), gut = $('gut'), marks = $('marks'), con = $('con'), stat = $('stat');
 const runB = $('runB'), stepB = $('stepB'), act = $('act');
@@ -651,6 +677,10 @@ const AI_SHOW_SOURCES = false;   // η γραμμή «Δες στο βιβλίο
 const AI_PH = { hint: 'Ρώτα για τον κώδικά σου — θα πάρεις υποδείξεις, όχι τη λύση…', error: 'Τι δεν πάει καλά; (προαιρετικό)…',
   explain: 'Τι θέλεις να καταλάβεις; (προαιρετικό)…', free: 'Ερώτηση θεωρίας, π.χ. «Ποια είναι τα κριτήρια ενός αλγορίθμου;»…', ask: 'Ρώτα ό,τι θέλεις για το μάθημα…' };
 let aiMe = store.get('glossaplus/aicode') || '', aiMode = 'hint', aiBusy = false;
+// 16/12/2026: «Δικό μου κλειδί AI» — glossaplus/aibyok, μόνο στη συσκευή· ΔΕΝ μπαίνει στο ιστορικό της συζήτησης
+const AK_MODELS = { claude: 'claude-haiku-5-5', openai: 'gpt-6-luna', gemini: 'gemini-3.8-flash', mistral: 'mistral-small-latest', deepseek: 'deepseek-flash', custom: '' };
+const AK_LABEL = { claude: 'Claude', openai: 'OpenAI', gemini: 'Gemini', mistral: 'Mistral', deepseek: 'DeepSeek', custom: 'άλλος πάροχος' };
+let aiByok = store.json('glossaplus/aibyok', null);
 let aiMsgs = store.json('glossaplus/aichat', []).filter(m => m && !m.thinking);
 function aiSave(){ store.set('glossaplus/aichat', JSON.stringify(aiMsgs.filter(m => !m.thinking).slice(-30))); }
 function aiMd(text){
@@ -675,6 +705,8 @@ function aiRender(){
   $('aiLogin').classList.toggle('hidden', !!aiMe);
   $('aiSug').classList.toggle('hidden', !aiMe);
   $('aiOut').classList.toggle('hidden', !aiMe); $('aiMe').textContent = aiMe;
+  $('aiKeyB').classList.toggle('hidden', !aiByok); if (aiByok) $('aiLeft').classList.add('hidden');
+  $('aiKeyL').textContent = aiByok ? '🗝️ Κλειδί: ' + AK_LABEL[aiByok.provider] : '🗝️ Δικό μου κλειδί AI';
   aiMsgs.forEach((m, i) => {
     const d = el('div', 'aimsg ' + (m.role === 'me' ? 'aime' : 'aibot' + (m.thinking ? ' think' : '')));
     if (m.role === 'me') {
@@ -692,7 +724,7 @@ function aiRender(){
       let acts = '';
       if (!m.thinking && !m.error) acts = `<button type="button" data-a="copy" data-i="${i}">📋 Αντιγραφή</button><button type="button" data-a="again" data-i="${i}">↻ Άλλη εξήγηση</button><button type="button" data-a="report" data-i="${i}" ${m.reported ? 'disabled' : ''}>${m.reported ? '✓ Στάλθηκε' : '🚩 Αναφορά'}</button>`;
       else if (m.error && m.retry) acts = `<button type="button" data-a="retry" data-i="${i}">↻ Δοκίμασε ξανά</button>`;
-      d.innerHTML = `<div class="aav">${AI_ROBOT}</div><div><div class="aimeta"><b>Πίνγκο</b> · ${esc(AI_MODES[m.mode] || '')}</div>` +
+      d.innerHTML = `<div class="aav">${AI_ROBOT}</div><div><div class="aimeta"><b>Πίνγκο</b> · ${esc(AI_MODES[m.mode] || '')}${m.byok ? ` · <span class="kb">🔑 ${esc(m.byok)}</span>` : ''}</div>` +
         `<div class="aicard${m.error ? ' err' : ''}">${body}${src}${note}</div><div class="aiacts">${acts}</div></div>`;
     }
     list.appendChild(d);
@@ -746,15 +778,15 @@ async function aiSend(ai){
   aiBusy = true; $('aiSend').disabled = true;
   aiRender(); aiScrollTo(aiLastEl().previousElementSibling);
   try {
-    const r = await fetch(AI_SERVER + '/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(ai.data) });
+    const r = await fetch(AI_SERVER + '/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(aiByok ? { ...ai.data, byok: aiByok } : ai.data) });
     const d = await r.json().catch(() => ({}));
     ai.thinking = false;
     if (!r.ok) {
       ai.error = d.error || 'Κάτι πήγε στραβά. Δοκίμασε ξανά σε λίγο.'; ai.retry = r.status !== 401;
       if (r.status === 401) { aiMe = ''; localStorage.removeItem('glossaplus/aicode'); }
     } else {
-      Object.assign(ai, { text: d.answer || '', truncated: !!d.truncated, sources: d.sources || [] });
-      if (d.remaining != null) { $('aiLeft').textContent = d.remaining === 1 ? '⏳ 1 ερώτηση ακόμα σήμερα' : `⏳ ${d.remaining} ερωτήσεις ακόμα σήμερα`; $('aiLeft').classList.remove('hidden'); }
+      Object.assign(ai, { text: d.answer || '', truncated: !!d.truncated, sources: d.sources || [], byok: d.byok ? d.byok.label : '' });
+      if (d.remaining != null && !d.byok) { $('aiLeft').textContent = d.remaining === 1 ? '⏳ 1 ερώτηση ακόμα σήμερα' : `⏳ ${d.remaining} ερωτήσεις ακόμα σήμερα`; $('aiLeft').classList.remove('hidden'); }
     }
   } catch (e) {
     Object.assign(ai, { thinking: false, error: 'Δεν υπάρχει σύνδεση με τον βοηθό. Έλεγξε το ίντερνετ σου.', retry: true });
@@ -762,6 +794,28 @@ async function aiSend(ai){
   aiBusy = false; $('aiSend').disabled = false;
   aiSave(); aiRender(); aiScrollTo(aiLastEl());
 }
+// --- «Δικό μου κλειδί AI» ---
+function akSync(){
+  const p = $('akP').value;
+  $('akM').placeholder = AK_MODELS[p] ? 'προεπιλογή: ' + AK_MODELS[p] : 'π.χ. openai/gpt-6-luna';
+  $('akUw').classList.toggle('hidden', p !== 'custom'); $('akGem').classList.toggle('hidden', p !== 'gemini');
+}
+$('aiKeyL').onclick = () => {
+  const b = aiByok || { provider: 'claude', key: '', model: '', url: '' };
+  $('akP').value = b.provider; $('akK').value = b.key || ''; $('akM').value = b.model || ''; $('akU').value = b.url || '';
+  $('akK').type = 'password'; $('akDel').classList.toggle('hidden', !aiByok); akSync(); $('aiKey').showModal();
+};
+$('akP').onchange = akSync;
+$('akShow').onclick = () => { $('akK').type = $('akK').type === 'password' ? 'text' : 'password'; };
+$('akNo').onclick = () => $('aiKey').close();
+$('akDel').onclick = () => { aiByok = null; localStorage.removeItem('glossaplus/aibyok'); $('aiKey').close(); aiRender(); };
+$('akOk').onclick = () => {
+  const key = $('akK').value.trim(), provider = $('akP').value;
+  if (key.length < 10) { alert('Επικόλλησε ολόκληρο το κλειδί σου.'); return; }
+  if (provider === 'custom' && !/^https:\/\//.test($('akU').value.trim())) { alert('Γράψε τη διεύθυνση του παρόχου (https://…).'); return; }
+  aiByok = { provider, key, model: $('akM').value.trim(), url: provider === 'custom' ? $('akU').value.trim() : '' };
+  store.set('glossaplus/aibyok', JSON.stringify(aiByok)); $('aiKey').close(); aiRender();
+};
 async function aiReport(m){
   const reason = prompt('Τι δεν πάει καλά; (π.χ. λάθος απάντηση, ακατάλληλο περιεχόμενο)');
   if (reason === null) return;
